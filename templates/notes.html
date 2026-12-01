@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes- CampusMate</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🧑‍🎓CampusMate</div>
+        <div class="welcome">Notes & Resources</div>
+    </div>
+    <div class="container">
+        <div class="heading">
+            <h1>Study Materials</h1>
+            <p>Organise your important reference links and documents in one place. </p>
+    </div>
+   
+     <div class="card"style="margin-bottom:25px;">
+        <h2>Add New Resources</h2>
+        <form action="/notes" method="POST">
+            <label>Subject</label>
+            <input type="text"name="subject" placeholder="e.g. Data structures" required>
+            <label>Topic</label>
+            <input type="text"name="topic" placeholder="e.g.  unit 1 notes" required> 
+            <label> Resources Link </label>
+            <input type="url"name="link" placeholder="e.g. Google Drive link or AKTU Maths PDF" required>
+            <button type="submit">Save Material</button>       
+        </form>
+     </div>
+     {%if records%}
+     <div class="card" style="margin-top: 25px;">
+        <h2>Saved Resources</h2>
+        <table style="width: 100%;text-align: left;margin-top: 15px;border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <th style="padding: 10px;">Subject</th>
+                    <th style="padding: 10px;">Topic</th>
+                    <th style="padding: 10px;">Link</th>
+                    <th style="padding: 10px;">Action</th>
+                </tr>    
+            </thead>
+            <tbody>
+                {%for record in records %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px; font-weight: bold;">{{record.subject}}</td>
+                    <td style="padding: 10px;">{{record.topic}}</td>
+                    <td style="padding: 10px;">
+                        <!--This makes the saved URL a clickable button that opens in a new tab -->
+                        <a href="{{record.link}}" target="_blank" style="color: #4f46e5; text-decoration: none; font-weight: bold;">View Material</a>
+                    </td>
+                    <td style="padding: 10px;">
+                        <form action="/delete/notes/{{ record.id }}" method="POST" style="display: inline-block; margin-left: 10px;">
+                            <button type="submit" style="background: none; border: none; cursor: pointer; font-size: 18px;" title="Delete Task">🗑️</button>
+                        </form>
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+     </div>
+     {%endif%}
+     <br>
+     <a href="/" class="back-link" style="display: inline-block; padding: 10px 15px; background: #333; color: white; text-decoration: none; border-radius: 5px; margin-top: 15px;">Back to Dashboard</a>
+    </div>    
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGPA Calculater - CampusMate</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🧑‍🎓CampusMate</div>
+        <div class="welcome">Marks & CGPA Calculater</div>
+    </div>
+    <div class="container">
+        <div class="heading">
+            <h1>Academic Performance</h1>
+            <p>Calculate your runnning SGPA/CGPA based on standard university credit schemes.</p>
+    </div>
+    <!-- Live CGPA Display Banner -->
+     <div class="card" style="margin-bottom: 25px; background: #4f46e5;color: white; text-align: center;">
+        <h2 style="color:white; font-size: 28px; margin-bottom: 5px;">Current CGPA:{{cgpa}}</h2>
+        
+     </div>
+     <div class="card"style="margin-bottom:25px;">
+        <h2>Add Subject Grade</h2>
+        <form action="/cgpa" method="POST">
+            <label>Subject</label>
+            <input type="text"name="subject" placeholder="e.g. Data structures" required>
+            <label>Subject Credits</label>
+            <input type="number"name="credits" min= "1" max="5" placeholder="e.g. 4" required> 
+            <label>Grade Points Obtained</label>
+            <input type="number"name="grade" min="0" max="10" placeholder="e.g. 9(for a+)" required>
+            <button type="submit">Add Grade</button>       
+        </form>
+     </div>
+     {%if records%}
+     <div class="card" style="margin-top: 25px;">
+        <h2>Grade Breakdown</h2>
+        <table style="width: 100%;text-align: left;margin-top: 15px;border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <th style="padding: 10px;">Subject</th>
+                    <th style="padding: 10px;">Credits</th>
+                    <th style="padding: 10px;">Grade Point</th>
+                    <th style="padding: 10px;">Action</th>
+                </tr>    
+            </thead>
+            <tbody>
+                {%for record in records %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px;">{{record.subject}}</td>
+                    <td style="padding: 10px;">{{record.credits}}</td>
+                    <td style="padding: 10px; font-weight: bold; color: #16a34a;">{{record.grade}}</td>
+                    <td style="padding: 10px;">
+                        <form action="/delete/cgpa/{{ record.id }}" method="POST" style="display: inline-block; margin-left: 10px;">
+                            <button type="submit" style="background: none; border: none; cursor: pointer; font-size: 18px;" title="Delete Task">🗑️</button>
+                        </form>
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+     </div>
+     {%endif%}
+     <br>
+     <a href="/" class="back-link" style="display: inline-block; padding: 10px 15px; background: #333; color: white; text-decoration: none; border-radius: 5px; margin-top: 15px;">Back to Dashboard</a>
+    </div>    
+</body>
+</html>

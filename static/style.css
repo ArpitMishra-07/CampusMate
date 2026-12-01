@@ -1,0 +1,103 @@
+* {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+          }
+        body {
+           font-family: Arial,sans-serif;
+           background: #f4f6fb;
+           color: #222;
+
+
+        }
+        .navbar{
+            background: #4f46e5;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+         .logo{
+            font-size: 24px;
+            font-weight: bold;
+
+        }
+         .welcome{
+            font-size: 15px;
+        }
+        .container{
+            max-width: 1200PX;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+        .heading{
+            margin-bottom:25px;
+        }
+        .heading h1{
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        .heading p {
+            color: #666;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0.08);
+            transition: 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+        .icon{
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        .card h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        .card p{
+            color: #666;
+            font-size: 14px;
+            line-height:1.5;
+        }
+        .footer{
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #777;
+        }
+
+        body.dark-mode {
+            background-color: #121212 !important;
+            color: #e0e0e0 !important;
+        }
+
+        body.dark-mode .navbar {
+            background-color: #1f1f1f !important;
+            border-bottom: 1px solid #333 !important;
+        }
+
+        body.dark-mode .card, 
+        body.dark-mode .stat-card {
+            background-color: #1e1e1e !important;
+            color: #e0e0e0 !important;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.5) !important;
+            border-color: #333 !important;
+        }
+
+        body.dark-mode h1, 
+        body.dark-mode h2, 
+        body.dark-mode h3, 
+        body.dark-mode p {
+            color: #e0e0e0 !important;
+        }
+

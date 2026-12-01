@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - CampusMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🎓 CampusMate</div>
+        <div class="welcome">Attendance Tracker</div>
+    </div>
+    
+    <div class="container">
+        <div class="heading">
+            <h1>Class Attendance</h1>
+            <p>Log your classes and keep your attendance above 75%.</p>
+        </div>
+        
+        <div class="card" style="margin-bottom: 25px;">
+            <h2>Log Classes</h2>
+            <form action="/attendance" method="POST">
+                <label>Subject</label>
+                <input type="text" name="subject" placeholder="e.g. Operating Systems" required>
+                
+                <div style="display: flex; gap: 15px;">
+                    <div style="flex: 1;">
+                        <label>Total Classes Held</label>
+                        <input type="number" name="total" min="1" placeholder="e.g. 10" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Classes Attended</label>
+                        <input type="number" name="attended" min="0" placeholder="e.g. 8" required>
+                    </div>
+                </div>
+                
+                <button type="submit">Update Attendance</button>
+            </form>
+        </div>
+
+        {% if records %}
+        <div class="card" style="margin-top: 25px;">
+            <h2>Attendance Overview</h2>
+            <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 15px;">
+                {% for item in records %}
+                <div style="border: 1px solid #eee; padding: 15px; border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h3 style="margin: 0; font-size: 18px; color: #333;">{{ item.subject }}</h3>
+                        <span style="font-weight: bold; font-size: 16px; color: {% if item.percentage >= 75 %}#16a34a{% else %}#e11d48{% endif %};">
+                            {{ item.percentage }}%
+                        </span>
+                        <form action="/delete/attendance/{{item.id}}"method="POST" style="margin: 0;">
+                            <button type="submit" style="background: none;cursor:pointer;font-size: 18px;padding: 0;transition: transform 0.2s;" title="Delete Subject">🗑</button>
+                        </form>
+                    </div>
+                    
+                    <div style="background: #e5e7eb; border-radius: 10px; height: 12px; width: 100%; overflow: hidden;">
+                        <div style="background: {% if item.percentage >= 75 %}#16a34a{% else %}#e11d48{% endif %}; height: 100%; width: {{ item.percentage }}%; border-radius: 10px; transition: width 0.5s ease;"></div>
+                    </div>
+                    
+                    <p style="margin: 10px 0 0 0; font-size: 14px; color: #666;">
+                        Attended: <strong>{{ item.attended }}</strong> out of <strong>{{ item.total }}</strong> classes
+                    </p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <br>
+        <a href="/" class="back-link" style="display: inline-block; padding: 10px 15px; background: #333; color: white; text-decoration: none; border-radius: 5px; margin-top: 15px;">Back to Dashboard</a>
+    </div>
+</body>
+</html>

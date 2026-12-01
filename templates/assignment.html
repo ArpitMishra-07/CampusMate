@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment - CampusMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🧑‍🎓CampusMate</div>
+        <div class="welcome">Assignment Tracker</div>
+    </div>
+    <div class="container0">
+        <div class="heading">
+            <h1>Assignment Tracker</h1>
+            <p>Keep track of your pending work.</p>
+        </div>
+        <div class="card" style="margin-bottom: 25px;">
+            <h2>Add New Assignment</h2>
+            <form method="POST">
+                <label>Subject</label>
+                <input type="text" name="subject" placeholder="e.g. Data Structure" required>
+                <label>Task Description</label>
+                <input type="text" name="task" placeholder="e.g. Lab Record 3" required>
+                <label>Due Data</label>
+                <input type="date" name="due_date" required>
+                <label>Status</label>
+                <input type="text" name="status" placeholder="Pending" required>
+                <button type="submit">Add Assignment</button>
+            </form>
+        </div>
+        {% if records %}
+        <div class="card" style="margin-top: 25px;">
+            <h2>Pending Assignment</h2>
+            <table style="width:100%;text-align: left; margin-top: 15px; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <th style="padding: 10px;">Subject</th>
+                        <th style="padding: 10px;">Task</th>
+                        <th style="padding: 10px;">Due Date</th>
+                        <th style="padding: 10px;">Status</th>
+                        <th style="padding: 10px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in records %}
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 10px;">{{item.subject}}</td>
+                        <td style="padding: 10px;">{{item.task}}</td>
+                        <td style="padding: 10px;">{{item.due_date}}</td>
+                        <td style="padding: 10px;">{{item.status}}</td>
+                        <td style="padding: 10px;">
+                            <form action="/delete/assignments/{{ item.id }}" method="POST" style="display: inline-block; margin-left: 10px;">
+                                <button type="submit" style="background: none; border: none; cursor: pointer; font-size: 18px;" title="Delete Task">🗑️</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+        {%endif%}
+        <br>
+        <a href="/" class="back-link" style="display: inline-block;padding: 10px 15px;background: #333;color: white;text-decoration: none;border-radius: 5px;margin-top: 15px;">Back to Dashboard</a>
+    </div>
+</body>
+</html>
